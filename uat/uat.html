@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedClaim UAT pack</title>
+<style>
+:root { --primary:#0E7490; --accent:#06B6D4; --ink:#0B1920; --mid:#4E6777; --surface:#EBF1F5;
+  --line:#D3DFE6; --ok:#16794A; --ok-bg:#E4F4EB; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:"Inter",-apple-system,"Segoe UI",Roboto,Arial,sans-serif; font-size:15px;
+  line-height:1.55; color:var(--ink); background:var(--surface); }
+header { background:var(--ink); color:#fff; padding:18px 28px; display:flex; align-items:center; gap:14px; }
+header .t { font-family:"Space Grotesk","Inter",Arial,sans-serif; font-weight:700; font-size:18px; }
+header .s { color:#9FB4C0; font-size:12.5px; border-left:1px solid #2C4250; padding-left:12px; }
+main { max-width:1100px; margin:0 auto; padding:26px 20px 60px; }
+h1 { font-family:"Space Grotesk","Inter",Arial,sans-serif; font-size:26px; margin:0 0 8px; }
+h2 { font-family:"Space Grotesk","Inter",Arial,sans-serif; font-size:19px; margin:30px 0 10px; }
+p.lead { color:var(--mid); max-width:80ch; margin:0 0 18px; }
+.box { background:#fff; border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:16px; }
+.tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin-bottom:8px; }
+.tile { background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+.tile .k { font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--mid); font-weight:600; }
+.tile .v { font-family:"Space Grotesk","Inter",Arial,sans-serif; font-size:26px; font-weight:700; }
+table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+th, td { text-align:left; padding:10px 12px; border-bottom:1px solid #E4ECF1; vertical-align:top; font-size:13.5px; }
+th { background:#F7FAFC; font-size:11px; letter-spacing:.07em; text-transform:uppercase; color:var(--mid); }
+tr:last-child td { border-bottom:none; }
+.id { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:12.5px; white-space:nowrap; }
+.pill { display:inline-block; font-size:11.5px; font-weight:600; padding:2px 8px; border-radius:999px;
+  background:#EEF2F6; color:var(--mid); border:1px solid var(--line); white-space:nowrap; }
+.pill.notrun { background:var(--ok-bg); color:var(--ok); border-color:#C6E4D3; }
+.kind { font-size:11.5px; color:var(--mid); }
+ol.steps { margin:0; padding-left:18px; }
+ol.steps li { margin-bottom:3px; }
+@media print { body { background:#fff; } header { background:#fff; color:var(--ink); } header .s { color:var(--mid); } }
+</style>
+</head>
+<body>
+<header><span class="t">MedClaim</span><span class="s">User acceptance tests &middot; Oversight and anti-fraud</span></header>
+<main>
+  <h1>UAT pack</h1>
+  <p class="lead">These are the acceptance tests for the MedClaim demo. They are written against version 3 and cover the flows a claims operation runs: intake, verification, assessment and payment. Every case can be run by one person at a computer with nothing installed.</p>
+  <div class="box"><b>How to run a case</b><p style="margin:8px 0 0">Open v3/index.html in a browser. Run the cases in order: the flows follow each other and a few cases depend on something created earlier, which the precondition says. Record the outcome in the Result column as Pass, Fail or Blocked.</p></div>
+  <div class="tiles"><div class="tile"><div class="k">Cases</div><div class="v">36</div></div><div class="tile"><div class="k">1 - Intake</div><div class="v">5</div></div><div class="tile"><div class="k">2 - Claims</div><div class="v">10</div></div><div class="tile"><div class="k">3 - Verification</div><div class="v">3</div></div><div class="tile"><div class="k">4 - Assessment</div><div class="v">7</div></div><div class="tile"><div class="k">5 - Data</div><div class="v">3</div></div><div class="tile"><div class="k">6 - Package</div><div class="v">6</div></div><div class="tile"><div class="k">7 - Access</div><div class="v">2</div></div>
+    <div class="tile"><div class="k">Result</div><div class="v" style="font-size:18px">Not run</div></div></div>
+<h2>1 - Intake</h2>
+<table>
+<thead><tr><th style="width:90px">Case</th><th>Title</th><th style="width:30%">Precondition</th><th style="width:34%">Steps and expected result</th><th style="width:80px">Result</th></tr></thead>
+<tbody>
+<tr><td class="id">UAT-101<br><span class="kind">Happy path</span></td><td><b>Submit a claim for an existing member</b></td><td>The demo is open on v3/intake.html.</td><td><ol class="steps"><li>Search for a member.</li><li>Choose the first result.</li><li>Choose the scheme and the claim category.</li><li>Write the claim summary.</li><li>Press Review the claim.</li><li>Confirm the claim checks.</li><li>Send the claim.</li></ol><div style="margin-top:6px"><b>Expected:</b> A confirmation shows a claim number in the form CLM-26-nnnn and the claim appears at the top of the list.</div></td><td><span class="pill notrun">Not run</span></td></tr>
+<tr><td class="id">UAT-102<br><span class="kind">Negative</span></td><td><b>The claim summary cannot be left empty</b></td><td>A member has been chosen and the form is open.</td><td><ol class="steps"><li>Leave the summary empty.</li><li>Press Review the claim.</li></ol><div style="margin-top:6px"><b>Expected:</b> The field is marked in red and the review step does not open.</div></td><td><span class="pill notrun">Not run</span></td></tr>
+<tr><td class="id">UAT-103<br><span class="kind">Negative</span></td><td><b>The claim checks must be confirmed</b></td><td>A scheme that needs clinical review is chosen.</td><td><ol class="steps"><li>Fill in the summary.</li><li>Press Review without confirming the checks.</li></ol><div style="margin-top:6px"><b>Expected:</b> A warning explains that the claim checks must be confirmed and the claim is not sent.</div></td><td><span class="pill notrun">Not run</span></td></tr>
+<tr><td class="id">UAT-104<br><span class="kind">Happy path</span></td><td><b>Register a member who is not in the dataset</b></td><td>The intake screen is open.</td><td><ol class="steps"><li>Search for a name that does not exist.</li><li>Press Register a new member.</li><li>Fill in the fields.</li><li>Save.</li></ol><div style="margin-top:6px"><b>Expected:</b> The new member is selected with a member reference in the form MBN-nnnn and the claim can continue.</div></td><td><span class="pill notrun">Not run</span></td></tr>
+<tr><td class="id">UAT-105<br><span class="kind">Boundary</span></td><td><b>An expedited claim needs a reason</b></td><td>The form is open with a member chosen.</td><td><ol class="steps"><li>Choose Expedited.</li><li>Leave the summary empty.</li><li>Press Review.</li></ol><div style="margin-top:6px"><b>Expected:</b> The claim is held and the screen asks for a written reason for the expedited priority.</div></td><td><span class="pill notrun">Not run</span></td></tr>
+</tbody>
+</table>
+<h2>2 - Claims</h2>
+<table>
+<thead><tr><th style="width:90px">Case</th><th>Title</th><th style="width:30%">Precondition</th><th style="width:34%">Steps and expected result</th><th style="width:80px">Result</th></tr></thead>
+<tbody>
+<tr><td class="id">UAT-106<br><span class="kind">Happy path</span></td><td><b>Filter the claim list by status</b></td><td>The claim list is open.</td><td><ol class="steps"><li>Choose a status in the Status filter.</li><li>Read the list and the counts.</li></ol><div style="margin-top:6px"><b>Expected:</b> Only claims with that status are listed and the counts change to match.</div></td><td><span class="pill notrun">Not run</span></td></tr>
+<tr><td class="id">UAT-107<br><span class="kind">Happy path</span></td><td><b>Search by member reference</b></td><td>The claim list is open.</td><td><ol class="steps"><li>Type a member reference (MBN-nnnn) in the search box.</li></ol><div style="margin-top:6px"><b>Expected:</b> Only that member&#x27;s claims are listed.</div></td><td><span class="pill notrun">Not run</span></td></tr>
+<tr><td class="id">UAT-108<br><span class="kind">Negative</span></td><td><b>An empty result is explained</b></td><td>The claim list is open.</td><td><ol class="steps"><li>Type a string that matches nothing.</li></ol><div style="margin-top:6px"><b>Expected:</b> An empty state says nothing matched and offers to clear the filters.</div></td><td><span class="pill notrun">Not run</span></td></tr>
+<tr><td class="id">UAT-109<br><span class="kind">Permission</span></td><td><b>A provider sees only their own claims</b></td><td>The claim list is open.</td><td><ol class="steps"><li>Switch the user to the provider in the header.</li><li>Read the list.</li></ol><div style="margin-top:6px"><b>Expected:</b> Only that provider&#x27;s claims are listed and the verification actions are not offered.</div></td><td><span class="pill notrun">Not run</span></td></tr>
+<tr><td class="id">UAT-110<br><span class="kind">Permission</span></td><td><b>A reviewer cannot verify a claim</b></td><td>The claim list is open.</td><td><ol class="steps"><li>Switch to a reviewer.</li><li>Open a claim with documents complete.</li></ol><div style="margin-top:6px"><b>Expected:</b> The verification action is not offered; the screen says which role may take it.</div></td><td><span class="pill notrun">Not run</span></td></tr>
+<tr><td class="id">UAT-111<br><span class="kind">Happy path</span></td><td><b>Mark documents complete</b></td><td>Signed in as a verification officer, a claim is at In verification.</td><td><ol class="steps"><li>Open the claim.</li><li>Press Mark documents complete.</li></ol><div style="margin-top:6px"><b>Expected:</b> The status becomes Documents complete, the audit trail gains an entry with the officer&#x27;s name and the time, and the list shows the new status.</div></td><td><span class="pill notrun">Not run</span></td></tr>
+<tr><td class="id">UAT-112<br><span class="kind">Happy path</span></td><td><b>Complete verification</b></td><td>A claim is at Documents complete.</td><td><ol class="steps"><li>Press Complete verification.</li></ol><div style="margin-top:6px"><b>Expected:</b> The status becomes Checks complete, the rule counts are recorded, and the assessment screen becomes reachable.</div></td><td><span class="pill notrun">Not run</span></td></tr>
+<tr><td class="id">UAT-113<br><span class="kind">Negative</span></td><td><b>A rejection needs a reason</b></td><td>A claim that is not yet decided is open.</td><td><ol class="steps"><li>Press Reject.</li><li>Leave the reason empty.</li><li>Confirm.</li></ol><div style="margin-top:6px"><b>Expected:</b> The rejection is refused and the dialog asks for a reason.</div></td><td><span class="pill notrun">Not run</span></td></tr>
+<tr><td class="id">UAT-114<br><span class="kind">Happy path</span></td><td><b>Reject a claim</b></td><td>A claim that is not yet decided is open.</td><td><ol class="steps"><li>Press Reject.</li><li>Type a reason.</li><li>Confirm.</li></ol><div style="margin-top:6px"><b>Expected:</b> The status becomes Rejected, the reason is in the audit trail, and the claim no longer counts as open work.</div></td><td><span class="pill notrun">Not run</span></td></tr>
+<tr><td class="id">UAT-115<br><span class="kind">Boundary</span></td><td><b>Claim value is shown on the list</b></td><td>The claim list is open with a claim that has claim lines.</td><td><ol class="steps"><li>Read the amount shown for that claim.</li><li>Open the claim and add up its claim lines.</li></ol><div style="margin-top:6px"><b>Expected:</b> The amount on the list equals the sum of the claim lines.</div></td><td><span class="pill notrun">Not run</span></td></tr>
+</tbody>
+</table>
+<h2>3 - Verification</h2>
+<table>
+<thead><tr><th style="width:90px">Case</th><th>Title</th><th style="width:30%">Precondition</th><th style="width:34%">Steps and expected result</th><th style="width:80px">Result</th></tr></thead>
+<tbody>
+<tr><td class="id">UAT-116<br><span class="kind">Happy path</span></td><td><b>The verification panel shows what was checked</b></td><td>A verified claim is open.</td><td><ol class="steps"><li>Open the verification screen.</li><li>Read the verification panel.</li></ol><div style="margin-top:6px"><b>Expected:</b> The panel lists each check, its source and the result, including any line reduced to the tariff.</div></td><td><span class="pill notrun">Not run</span></td></tr>
+<tr><td class="id">UAT-117<br><span class="kind">Happy path</span></td><td><b>Earlier claims for the same member</b></td><td>A member with more than one claim is open.</td><td><ol class="steps"><li>Read the previous claims table.</li></ol><div style="margin-top:6px"><b>Expected:</b> Every earlier claim for that member is listed with its date, scheme and assessment status.</div></td><td><span class="pill notrun">Not run</span></td></tr>
+<tr><td class="id">UAT-118<br><span class="kind">Happy path</span></td><td><b>Claim lines are listed with a total</b></td><td>A claim with claim lines is open.</td><td><ol class="steps"><li>Read the claim lines table.</li></ol><div style="margin-top:6px"><b>Expected:</b> Each line shows the service code, the service, the units and the amount, and the total equals the sum of the amounts.</div></td><td><span class="pill notrun">Not run</span></td></tr>
+</tbody>
+</table>
+<h2>4 - Assessment</h2>
+<table>
+<thead><tr><th style="width:90px">Case</th><th>Title</th><th style="width:30%">Precondition</th><th style="width:34%">Steps and expected result</th><th style="width:80px">Result</th></tr></thead>
+<tbody>
+<tr><td class="id">UAT-119<br><span class="kind">Happy path</span></td><td><b>Draft and issue an assessment</b></td><td>A claim at Checks complete is open on the assessment screen.</td><td><ol class="steps"><li>Write the assessment text.</li><li>Press Save draft.</li><li>Press Issue assessment.</li><li>Tick the attestation.</li><li>Press Issue and release.</li></ol><div style="margin-top:6px"><b>Expected:</b> The assessment is issued, the status becomes Assessment issued, the signature block shows the reviewer and the time, and the claim becomes Approved for payment.</div></td><td><span class="pill notrun">Not run</span></td></tr>
+<tr><td class="id">UAT-120<br><span class="kind">Negative</span></td><td><b>An assessment cannot be issued without the assessment text</b></td><td>The assessment screen is open for a draft.</td><td><ol class="steps"><li>Clear the assessment text.</li><li>Press Issue assessment.</li></ol><div style="margin-top:6px"><b>Expected:</b> The dialog does not open; the field is marked in red with an explanation.</div></td><td><span class="pill notrun">Not run</span></td></tr>
+<tr><td class="id">UAT-121<br><span class="kind">Negative</span></td><td><b>The attestation is required</b></td><td>The screen is open with the assessment text written.</td><td><ol class="steps"><li>Press Issue assessment.</li><li>Do not tick the attestation.</li><li>Press Issue and release.</li></ol><div style="margin-top:6px"><b>Expected:</b> The issue is refused and a message explains that the attestation must be ticked.</div></td><td><span class="pill notrun">Not run</span></td></tr>
+<tr><td class="id">UAT-122<br><span class="kind">Happy path</span></td><td><b>An issued assessment is read-only</b></td><td>An issued assessment is open.</td><td><ol class="steps"><li>Try to change the assessment text.</li></ol><div style="margin-top:6px"><b>Expected:</b> The text cannot be edited; the only action offered is to add a recovery note.</div></td><td><span class="pill notrun">Not run</span></td></tr>
+<tr><td class="id">UAT-123<br><span class="kind">Happy path</span></td><td><b>Add a recovery note</b></td><td>An issued assessment is open.</td><td><ol class="steps"><li>Press Add a recovery note.</li><li>Write a note.</li><li>Save.</li></ol><div style="margin-top:6px"><b>Expected:</b> The note appears under the assessment with the reviewer&#x27;s name and the time, and the assessment text is unchanged.</div></td><td><span class="pill notrun">Not run</span></td></tr>
+<tr><td class="id">UAT-124<br><span class="kind">Happy path</span></td><td><b>A fraud flag records who was told</b></td><td>A draft assessment is open.</td><td><ol class="steps"><li>Tick Fraud flag.</li><li>Leave the person told empty.</li><li>Press Issue assessment.</li></ol><div style="margin-top:6px"><b>Expected:</b> The issue is refused; the screen asks for the person told and the method.</div></td><td><span class="pill notrun">Not run</span></td></tr>
+<tr><td class="id">UAT-125<br><span class="kind">Happy path</span></td><td><b>The fraud flag appears on the issued assessment</b></td><td>An assessment with a flag has been issued.</td><td><ol class="steps"><li>Read the issued assessment.</li></ol><div style="margin-top:6px"><b>Expected:</b> The flag is shown in a warning block with the text, the person told and the time, above the signature.</div></td><td><span class="pill notrun">Not run</span></td></tr>
+</tbody>
+</table>
+<h2>5 - Data</h2>
+<table>
+<thead><tr><th style="width:90px">Case</th><th>Title</th><th style="width:30%">Precondition</th><th style="width:34%">Steps and expected result</th><th style="width:80px">Result</th></tr></thead>
+<tbody>
+<tr><td class="id">UAT-126<br><span class="kind">Happy path</span></td><td><b>Reset the demo</b></td><td>The demo has been used and something has been created.</td><td><ol class="steps"><li>Press Reset in the header and confirm.</li></ol><div style="margin-top:6px"><b>Expected:</b> The seeded dataset returns, the created claim is gone, and the counts match the seed.</div></td><td><span class="pill notrun">Not run</span></td></tr>
+<tr><td class="id">UAT-127<br><span class="kind">Happy path</span></td><td><b>Work survives a reload</b></td><td>A claim has been created or an assessment issued.</td><td><ol class="steps"><li>Reload the page.</li></ol><div style="margin-top:6px"><b>Expected:</b> The change is still there and the audit trail still shows it.</div></td><td><span class="pill notrun">Not run</span></td></tr>
+<tr><td class="id">UAT-128<br><span class="kind">Boundary</span></td><td><b>The demo clock is fixed</b></td><td>The demo is open.</td><td><ol class="steps"><li>Read the clock in the header.</li><li>Compare the targets on the list with it.</li></ol><div style="margin-top:6px"><b>Expected:</b> The clock reads the seeded time, so targets and overdue counts read the same on every machine.</div></td><td><span class="pill notrun">Not run</span></td></tr>
+</tbody>
+</table>
+<h2>6 - Package</h2>
+<table>
+<thead><tr><th style="width:90px">Case</th><th>Title</th><th style="width:30%">Precondition</th><th style="width:34%">Steps and expected result</th><th style="width:80px">Result</th></tr></thead>
+<tbody>
+<tr><td class="id">UAT-129<br><span class="kind">Happy path</span></td><td><b>The three versions open from their own folders</b></td><td>The package folder is open in a file browser.</td><td><ol class="steps"><li>Open v1/index.html.</li><li>Open v2/index.html.</li><li>Open v3/index.html.</li></ol><div style="margin-top:6px"><b>Expected:</b> Each version opens on its own home page with its own version chip and links to the other two.</div></td><td><span class="pill notrun">Not run</span></td></tr>
+<tr><td class="id">UAT-130<br><span class="kind">Happy path</span></td><td><b>v1 is static and v2 validates without saving</b></td><td>v1/index.html is open.</td><td><ol class="steps"><li>Fill in the v1 intake form and press send.</li><li>Open v2 and try to continue with an empty summary.</li></ol><div style="margin-top:6px"><b>Expected:</b> v1 saves nothing and says so; v2 blocks the empty summary and keeps nothing after a reload.</div></td><td><span class="pill notrun">Not run</span></td></tr>
+<tr><td class="id">UAT-131<br><span class="kind">Happy path</span></td><td><b>The changelogs explain each version</b></td><td>The package folder is open.</td><td><ol class="steps"><li>Open v1/CHANGELOG.md, v2/CHANGELOG.md and v3/CHANGELOG.md.</li></ol><div style="margin-top:6px"><b>Expected:</b> Each states what that version contains, what changed from the one before, and what is still missing.</div></td><td><span class="pill notrun">Not run</span></td></tr>
+<tr><td class="id">UAT-132<br><span class="kind">Happy path</span></td><td><b>The dataset opens in SQLite</b></td><td>A terminal with sqlite3 is available.</td><td><ol class="steps"><li>Run sqlite3 demo.db &lt; data/medclaim_seed.sql.</li><li>Run SELECT COUNT(*) FROM orders; and SELECT COUNT(*) FROM lines;.</li></ol><div style="margin-top:6px"><b>Expected:</b> The seed loads without a foreign-key error and the counts match the row-count block on the v3 home page.</div></td><td><span class="pill notrun">Not run</span></td></tr>
+<tr><td class="id">UAT-133<br><span class="kind">Happy path</span></td><td><b>The worklist view returns claim totals</b></td><td>The seed has been loaded.</td><td><ol class="steps"><li>Run SELECT member_name, claim_status, claim_lines, claim_total FROM v_worklist LIMIT 5;.</li></ol><div style="margin-top:6px"><b>Expected:</b> Five rows return, each with the claim-line count and the claim total.</div></td><td><span class="pill notrun">Not run</span></td></tr>
+<tr><td class="id">UAT-134<br><span class="kind">Boundary</span></td><td><b>The UAT pack matches these cases</b></td><td>uat/uat.html is open.</td><td><ol class="steps"><li>Compare the case identifiers with this document.</li></ol><div style="margin-top:6px"><b>Expected:</b> Every case here appears once in the pack and the Result column reads Not run.</div></td><td><span class="pill notrun">Not run</span></td></tr>
+</tbody>
+</table>
+<h2>7 - Access</h2>
+<table>
+<thead><tr><th style="width:90px">Case</th><th>Title</th><th style="width:30%">Precondition</th><th style="width:34%">Steps and expected result</th><th style="width:80px">Result</th></tr></thead>
+<tbody>
+<tr><td class="id">UAT-135<br><span class="kind">Permission</span></td><td><b>The administrator cannot issue an assessment</b></td><td>Switch the user to the platform administrator.</td><td><ol class="steps"><li>Open a draft assessment.</li></ol><div style="margin-top:6px"><b>Expected:</b> The issue action is not offered; the screen explains that only a reviewer may issue.</div></td><td><span class="pill notrun">Not run</span></td></tr>
+<tr><td class="id">UAT-136<br><span class="kind">Permission</span></td><td><b>The provider sees the issued assessment</b></td><td>Switch the user to the provider of an approved claim.</td><td><ol class="steps"><li>Open the assessment.</li></ol><div style="margin-top:6px"><b>Expected:</b> The issued assessment is readable, including the claim total, and no editing action is offered.</div></td><td><span class="pill notrun">Not run</span></td></tr>
+</tbody>
+</table>
+  <h2>Notes for the tester</h2>
+  <div class="box"><p style="margin:0">The demo clock is fixed at 14 December 2026, 09:20, so targets read the same every time. The dataset is fictional: no real member, provider, claim or tariff appears in it, and the amounts are demo values.</p></div>
+</main>
+</body>
+</html>

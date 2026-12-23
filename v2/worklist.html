@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedClaim v2 - worklist</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="worklist">
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="mark-chip"><svg width="24" height="24" viewBox="0 0 512 512" aria-hidden="true"><g transform="translate(1.2406 0.7420) scale(0.997101)"><path d="M 305.25 120.68 A 144 144 0 0 1 305.25 391.32" fill="none" stroke="#0E7490" stroke-width="56" stroke-linecap="round"/><path d="M 206.75 391.32 A 144 144 0 0 1 206.75 120.68" fill="none" stroke="#0E7490" stroke-width="56" stroke-linecap="round"/><circle cx="256" cy="256" r="44" fill="#06B6D4"/></g></svg></span>
+      <span class="brand-name">MedClaim</span>
+      <span class="brand-tag">Oversight and anti-fraud</span>
+    </a>
+    <span class="spacer"></span>
+    <span class="version-chip">Version <b>2</b> &middot; functional requirements</span>
+    <span class="who"><span class="avatar">NO</span><span class="name">Nouf Al Otaibi</span></span>
+  </header>
+
+  <div class="layout">
+    <nav class="sidenav">
+      <div class="group"><div class="group-label">Flow 1 - claim intake</div>
+        <a href="intake.html">Claim intake</a></div>
+      <div class="group"><div class="group-label">Flow 2 - worklist</div>
+        <a href="worklist.html" class="active">Claims</a><a href="study.html">Verification and reading</a></div>
+      <div class="group"><div class="group-label">Flow 3 - reporting</div>
+        <a href="report.html">Assessment and sign-off</a></div>
+      <div class="group"><div class="group-label">Other versions</div>
+        <a href="../v1/index.html">v1 - proposed model</a><a href="../v3/index.html">v3 - working demo</a></div>
+    </nav>
+
+    <main class="main">
+      <div class="page-head">
+        <div>
+          <h1>Claims</h1>
+          <p class="sub">Monday 14 December 2026. Sorted by priority, then by the time the claim arrived. The countdown
+            is the time left against the target for that priority.</p>
+        </div>
+        <div class="actions">
+          <div class="role-switch">
+            <label for="roleSelect">Signed in as</label>
+            <select id="roleSelect">
+              <option value="radiographer">Verification officer</option>
+              <option value="radiologist">Claims reviewer</option>
+              <option value="referrer">Referring clinician</option>
+              <option value="admin">RIS administrator</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="notice info" id="permNotice" style="margin-bottom:16px" hidden></div>
+
+      <div class="stats">
+        <div class="stat"><div class="k">On the list</div><div class="v" id="tileTotal">0</div><div class="d">All modalities</div></div>
+        <div class="stat is-alert"><div class="k">Expedited open</div><div class="v" id="tileStat">0</div><div class="d">8 hour target</div></div>
+        <div class="stat"><div class="k">Awaiting assessment</div><div class="v" id="tileAwaiting">0</div><div class="d">Images acquired</div></div>
+        <div class="stat"><div class="k">Approved for payment</div><div class="v" id="tileSigned">0</div><div class="d">Released to the payer</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Claims</h2>
+          <span class="hint" id="shown"></span>
+          <div class="actions">
+            <button class="btn secondary small" type="button" data-need="arrive,acquire">Bulk check-in</button>
+            <button class="btn secondary small" type="button" data-need="draft">My reporting list</button>
+          </div>
+        </div>
+        <div class="filters">
+          <div class="field grow">
+            <label for="fSearch">Search</label>
+            <input type="search" id="fSearch" placeholder="Member ref, claim, scheme or the reason">
+          </div>
+          <div class="field"><label for="fSite">Site</label>
+            <select id="fSite"><option value="">All sites</option><option value="NCR">Nasr City</option><option value="MAA">Maadi</option><option value="BNS">Beni Suef</option></select></div>
+          <div class="field"><label for="fModality">Scheme</label>
+            <select id="fModality"><option value="">All</option><option>CR</option><option>CT</option><option>MR</option><option>US</option><option>MG</option></select></div>
+          <div class="field"><label for="fStatus">Status</label>
+            <select id="fStatus">
+              <option value="">All statuses</option>
+              <option value="new">New request</option><option value="scheduled">Scheduled</option>
+              <option value="arrived">Arrived</option><option value="acquired">Images acquired</option>
+              <option value="reporting">Reporting</option><option value="signed">Assessment signed</option>
+            </select></div>
+          <div class="field"><label for="fPriority">Priority</label>
+            <select id="fPriority"><option value="">All</option><option value="stat">STAT</option><option value="urgent">Urgent</option><option value="routine">Routine</option></select></div>
+          <div class="field"><label>&nbsp;</label><button class="btn secondary" type="button" id="clearFilters">Clear</button></div>
+        </div>
+        <div class="table-wrap">
+          <table class="data stack-mobile" id="worklistTable">
+            <thead><tr><th>Member</th><th>Scheme</th><th>Priority</th><th>Status</th><th>Ordered</th><th></th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <div class="empty" id="emptyState" hidden>
+          <h3>No verifications match these filters</h3>
+          <p>Either the day is clear for this combination, or one of the filters is too narrow. Clearing the filters
+            shows the whole list again.</p>
+          <button class="btn secondary small" type="button" id="clearFilters2">Clear the filters</button>
+        </div>
+      </div>
+
+      <p class="tiny muted" style="margin-top:16px">Version 2: the filters work on a fixed sample of ten verifications. The
+        full list, and the counts that go with it, arrive in version 3.</p>
+    </main>
+  </div>
+</div>
+<script src="data/medclaim-sample.js"></script>
+<script src="assets/prototype.js"></script>
+<script>document.getElementById("clearFilters2").addEventListener("click", function () { document.getElementById("clearFilters").click(); });</script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+"Case ID","Flow","Type","Title","Precondition","Steps","Expected result","Result"
+"UAT-101","1 - Intake","Happy path","Submit a claim for an existing member","The demo is open on v3/intake.html.","1. Search for a member.
+2. Choose the first result.
+3. Choose the scheme and the claim category.
+4. Write the claim summary.
+5. Press Review the claim.
+6. Confirm the claim checks.
+7. Send the claim.","A confirmation shows a claim number in the form CLM-26-nnnn and the claim appears at the top of the list.","Not run"
+"UAT-102","1 - Intake","Negative","The claim summary cannot be left empty","A member has been chosen and the form is open.","1. Leave the summary empty.
+2. Press Review the claim.","The field is marked in red and the review step does not open.","Not run"
+"UAT-103","1 - Intake","Negative","The claim checks must be confirmed","A scheme that needs clinical review is chosen.","1. Fill in the summary.
+2. Press Review without confirming the checks.","A warning explains that the claim checks must be confirmed and the claim is not sent.","Not run"
+"UAT-104","1 - Intake","Happy path","Register a member who is not in the dataset","The intake screen is open.","1. Search for a name that does not exist.
+2. Press Register a new member.
+3. Fill in the fields.
+4. Save.","The new member is selected with a member reference in the form MBN-nnnn and the claim can continue.","Not run"
+"UAT-105","1 - Intake","Boundary","An expedited claim needs a reason","The form is open with a member chosen.","1. Choose Expedited.
+2. Leave the summary empty.
+3. Press Review.","The claim is held and the screen asks for a written reason for the expedited priority.","Not run"
+"UAT-106","2 - Claims","Happy path","Filter the claim list by status","The claim list is open.","1. Choose a status in the Status filter.
+2. Read the list and the counts.","Only claims with that status are listed and the counts change to match.","Not run"
+"UAT-107","2 - Claims","Happy path","Search by member reference","The claim list is open.","1. Type a member reference (MBN-nnnn) in the search box.","Only that member's claims are listed.","Not run"
+"UAT-108","2 - Claims","Negative","An empty result is explained","The claim list is open.","1. Type a string that matches nothing.","An empty state says nothing matched and offers to clear the filters.","Not run"
+"UAT-109","2 - Claims","Permission","A provider sees only their own claims","The claim list is open.","1. Switch the user to the provider in the header.
+2. Read the list.","Only that provider's claims are listed and the verification actions are not offered.","Not run"
+"UAT-110","2 - Claims","Permission","A reviewer cannot verify a claim","The claim list is open.","1. Switch to a reviewer.
+2. Open a claim with documents complete.","The verification action is not offered; the screen says which role may take it.","Not run"
+"UAT-111","2 - Claims","Happy path","Mark documents complete","Signed in as a verification officer, a claim is at In verification.","1. Open the claim.
+2. Press Mark documents complete.","The status becomes Documents complete, the audit trail gains an entry with the officer's name and the time, and the list shows the new status.","Not run"
+"UAT-112","2 - Claims","Happy path","Complete verification","A claim is at Documents complete.","1. Press Complete verification.","The status becomes Checks complete, the rule counts are recorded, and the assessment screen becomes reachable.","Not run"
+"UAT-113","2 - Claims","Negative","A rejection needs a reason","A claim that is not yet decided is open.","1. Press Reject.
+2. Leave the reason empty.
+3. Confirm.","The rejection is refused and the dialog asks for a reason.","Not run"
+"UAT-114","2 - Claims","Happy path","Reject a claim","A claim that is not yet decided is open.","1. Press Reject.
+2. Type a reason.
+3. Confirm.","The status becomes Rejected, the reason is in the audit trail, and the claim no longer counts as open work.","Not run"
+"UAT-115","2 - Claims","Boundary","Claim value is shown on the list","The claim list is open with a claim that has claim lines.","1. Read the amount shown for that claim.
+2. Open the claim and add up its claim lines.","The amount on the list equals the sum of the claim lines.","Not run"
+"UAT-116","3 - Verification","Happy path","The verification panel shows what was checked","A verified claim is open.","1. Open the verification screen.
+2. Read the verification panel.","The panel lists each check, its source and the result, including any line reduced to the tariff.","Not run"
+"UAT-117","3 - Verification","Happy path","Earlier claims for the same member","A member with more than one claim is open.","1. Read the previous claims table.","Every earlier claim for that member is listed with its date, scheme and assessment status.","Not run"
+"UAT-118","3 - Verification","Happy path","Claim lines are listed with a total","A claim with claim lines is open.","1. Read the claim lines table.","Each line shows the service code, the service, the units and the amount, and the total equals the sum of the amounts.","Not run"
+"UAT-119","4 - Assessment","Happy path","Draft and issue an assessment","A claim at Checks complete is open on the assessment screen.","1. Write the assessment text.
+2. Press Save draft.
+3. Press Issue assessment.
+4. Tick the attestation.
+5. Press Issue and release.","The assessment is issued, the status becomes Assessment issued, the signature block shows the reviewer and the time, and the claim becomes Approved for payment.","Not run"
+"UAT-120","4 - Assessment","Negative","An assessment cannot be issued without the assessment text","The assessment screen is open for a draft.","1. Clear the assessment text.
+2. Press Issue assessment.","The dialog does not open; the field is marked in red with an explanation.","Not run"
+"UAT-121","4 - Assessment","Negative","The attestation is required","The screen is open with the assessment text written.","1. Press Issue assessment.
+2. Do not tick the attestation.
+3. Press Issue and release.","The issue is refused and a message explains that the attestation must be ticked.","Not run"
+"UAT-122","4 - Assessment","Happy path","An issued assessment is read-only","An issued assessment is open.","1. Try to change the assessment text.","The text cannot be edited; the only action offered is to add a recovery note.","Not run"
+"UAT-123","4 - Assessment","Happy path","Add a recovery note","An issued assessment is open.","1. Press Add a recovery note.
+2. Write a note.
+3. Save.","The note appears under the assessment with the reviewer's name and the time, and the assessment text is unchanged.","Not run"
+"UAT-124","4 - Assessment","Happy path","A fraud flag records who was told","A draft assessment is open.","1. Tick Fraud flag.
+2. Leave the person told empty.
+3. Press Issue assessment.","The issue is refused; the screen asks for the person told and the method.","Not run"
+"UAT-125","4 - Assessment","Happy path","The fraud flag appears on the issued assessment","An assessment with a flag has been issued.","1. Read the issued assessment.","The flag is shown in a warning block with the text, the person told and the time, above the signature.","Not run"
+"UAT-126","5 - Data","Happy path","Reset the demo","The demo has been used and something has been created.","1. Press Reset in the header and confirm.","The seeded dataset returns, the created claim is gone, and the counts match the seed.","Not run"
+"UAT-127","5 - Data","Happy path","Work survives a reload","A claim has been created or an assessment issued.","1. Reload the page.","The change is still there and the audit trail still shows it.","Not run"
+"UAT-128","5 - Data","Boundary","The demo clock is fixed","The demo is open.","1. Read the clock in the header.
+2. Compare the targets on the list with it.","The clock reads the seeded time, so targets and overdue counts read the same on every machine.","Not run"
+"UAT-129","6 - Package","Happy path","The three versions open from their own folders","The package folder is open in a file browser.","1. Open v1/index.html.
+2. Open v2/index.html.
+3. Open v3/index.html.","Each version opens on its own home page with its own version chip and links to the other two.","Not run"
+"UAT-130","6 - Package","Happy path","v1 is static and v2 validates without saving","v1/index.html is open.","1. Fill in the v1 intake form and press send.
+2. Open v2 and try to continue with an empty summary.","v1 saves nothing and says so; v2 blocks the empty summary and keeps nothing after a reload.","Not run"
+"UAT-131","6 - Package","Happy path","The changelogs explain each version","The package folder is open.","1. Open v1/CHANGELOG.md, v2/CHANGELOG.md and v3/CHANGELOG.md.","Each states what that version contains, what changed from the one before, and what is still missing.","Not run"
+"UAT-132","6 - Package","Happy path","The dataset opens in SQLite","A terminal with sqlite3 is available.","1. Run sqlite3 demo.db < data/medclaim_seed.sql.
+2. Run SELECT COUNT(*) FROM orders; and SELECT COUNT(*) FROM lines;.","The seed loads without a foreign-key error and the counts match the row-count block on the v3 home page.","Not run"
+"UAT-133","6 - Package","Happy path","The worklist view returns claim totals","The seed has been loaded.","1. Run SELECT member_name, claim_status, claim_lines, claim_total FROM v_worklist LIMIT 5;.","Five rows return, each with the claim-line count and the claim total.","Not run"
+"UAT-134","6 - Package","Boundary","The UAT pack matches these cases","uat/uat.html is open.","1. Compare the case identifiers with this document.","Every case here appears once in the pack and the Result column reads Not run.","Not run"
+"UAT-135","7 - Access","Permission","The administrator cannot issue an assessment","Switch the user to the platform administrator.","1. Open a draft assessment.","The issue action is not offered; the screen explains that only a reviewer may issue.","Not run"
+"UAT-136","7 - Access","Permission","The provider sees the issued assessment","Switch the user to the provider of an approved claim.","1. Open the assessment.","The issued assessment is readable, including the claim total, and no editing action is offered.","Not run"

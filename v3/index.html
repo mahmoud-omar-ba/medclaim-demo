@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedClaim v3 - working demo</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="index">
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="mark-chip"><svg width="24" height="24" viewBox="0 0 512 512" aria-hidden="true"><g transform="translate(1.2406 0.7420) scale(0.997101)"><path d="M 305.25 120.68 A 144 144 0 0 1 305.25 391.32" fill="none" stroke="#0E7490" stroke-width="56" stroke-linecap="round"/><path d="M 206.75 391.32 A 144 144 0 0 1 206.75 120.68" fill="none" stroke="#0E7490" stroke-width="56" stroke-linecap="round"/><circle cx="256" cy="256" r="44" fill="#06B6D4"/></g></svg></span>
+      <span class="brand-name">MedClaim</span>
+      <span class="brand-tag">Oversight and anti-fraud</span>
+    </a>
+    <span class="spacer"></span>
+    <span class="version-chip">Version <b>3</b> &middot; working demo</span>
+    <span class="who" id="who"></span>
+  </header>
+
+  <div class="layout">
+    <nav class="sidenav">
+      <div class="group"><div class="group-label">Demo</div>
+        <a href="index.html" class="active">Home</a>
+        <a href="intake.html">Claim intake</a>
+        <a href="worklist.html">Claims</a>
+        <a href="report.html">Assessments</a>
+      </div>
+      <div class="group"><div class="group-label">Earlier versions</div>
+        <a href="../v1/index.html">v1 - proposed model</a>
+        <a href="../v2/index.html">v2 - functional spec</a>
+      </div>
+      <p class="nav-note">Working demo: reads the seeded dataset and keeps what you change.</p>
+    </nav>
+
+    <main class="main">
+      <div class="page-head">
+        <div>
+          <h1>MedClaim, working against the seeded dataset</h1>
+          <p class="sub">This is the release version. Claims created here appear on the worklist, status changes are
+            saved, and every change writes an audit entry. The clock is fixed at the demo time so the screens look the
+            same whenever you open them.</p>
+        </div>
+        <div class="actions">
+          <div class="role-switch">
+            <label for="userSelect">Working as</label>
+            <select id="userSelect"></select>
+          </div>
+          <button class="btn secondary small" type="button" id="resetDemo">Reset the demo</button>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="k">Claims today</div><div class="v" id="tileToday">-</div><div class="d">Created in the last 24 hours</div></div>
+        <div class="stat"><div class="k">Open</div><div class="v" id="tileOpen">-</div><div class="d">Not approved, rejected or returned</div></div>
+        <div class="stat is-alert"><div class="k">Expedited open</div><div class="v" id="tileStat">-</div><div class="d">8 hour target</div></div>
+        <div class="stat"><div class="k">Awaiting assessment</div><div class="v" id="tileAwaiting">-</div><div class="d">Awaiting assessment</div></div>
+        <div class="stat"><div class="k">Approved for payment</div><div class="v" id="tileSigned">-</div><div class="d">Released to the payer</div></div>
+        <div class="stat is-alert"><div class="k">Over target</div><div class="v" id="tileOverdue">-</div><div class="d">Open and past the target</div></div>
+      </div>
+
+      <div class="grid three">
+        <div class="card"><div class="card-body">
+          <span class="badge progress">Flow 1</span>
+          <h2 style="margin:10px 0 6px">Claim intake</h2>
+          <p class="muted tiny" id="flowIntake"></p>
+          <a class="btn secondary small" href="intake.html">Raise an claim</a>
+        </div></div>
+        <div class="card"><div class="card-body">
+          <span class="badge progress">Flow 2</span>
+          <h2 style="margin:10px 0 6px">Claims and adjudication</h2>
+          <p class="muted tiny" id="flowWorklist"></p>
+          <a class="btn secondary small" href="worklist.html">Open the worklist</a>
+        </div></div>
+        <div class="card"><div class="card-body">
+          <span class="badge progress">Flow 3</span>
+          <h2 style="margin:10px 0 6px">Assessment sign-off</h2>
+          <p class="muted tiny" id="flowReport"></p>
+          <a class="btn secondary small" href="report.html">Open a assessment</a>
+        </div></div>
+      </div>
+
+      <div class="grid side" style="margin-top:16px">
+        <div class="card">
+          <div class="card-head"><h2>Needs attention</h2><span class="hint">Open verifications, highest priority first</span></div>
+          <div class="table-wrap">
+            <table class="data stack-mobile">
+              <thead><tr><th>Member</th><th>Scheme</th><th>Priority</th><th>Status</th><th>Target</th></tr></thead>
+              <tbody id="topRows"></tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <div class="card">
+            <div class="card-head"><h3>Recent activity</h3><span class="hint">Audit trail</span></div>
+            <div class="card-body"><ul class="timeline" id="activity"></ul></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <div class="card-head"><h2>Dataset</h2><span class="hint">Row counts in data/accurad.json and accurad_seed.sql</span></div>
+        <div class="card-body">
+          <div class="stats" id="counts" style="margin:0"></div>
+        </div>
+      </div>
+
+      <p class="tiny muted" style="margin-top:18px">
+        Dataset loaded from <span id="dataSource">-</span>. Demo time <span id="demoClock">-</span>.
+        Members, referrers and organisations are fictional; nothing here is a real clinical record.
+      </p>
+    </main>
+  </div>
+</div>
+<script src="data/medclaim-data.js"></script>
+<script src="assets/runtime.js"></script>
+</body>
+</html>

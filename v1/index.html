@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedClaim v1 - proposed model</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="mark-chip"><svg width="24" height="24" viewBox="0 0 512 512" aria-hidden="true"><g transform="translate(1.2406 0.7420) scale(0.997101)"><path d="M 305.25 120.68 A 144 144 0 0 1 305.25 391.32" fill="none" stroke="#0E7490" stroke-width="56" stroke-linecap="round"/><path d="M 206.75 391.32 A 144 144 0 0 1 206.75 120.68" fill="none" stroke="#0E7490" stroke-width="56" stroke-linecap="round"/><circle cx="256" cy="256" r="44" fill="#06B6D4"/></g></svg></span>
+      <span class="brand-name">MedClaim</span>
+      <span class="brand-tag">Oversight and anti-fraud</span>
+    </a>
+    <span class="spacer"></span>
+    <span class="version-chip">Version <b>1</b> &middot; proposed model</span>
+    <span class="who"><span class="avatar">NO</span><span class="name">Nouf Al Otaibi</span></span>
+  </header>
+
+  <div class="layout">
+    <nav class="sidenav">
+      <div class="group">
+        <div class="group-label">Version 1</div>
+        <a href="index.html" class="active">Overview</a>
+        <a href="order-intake.html">Claim intake</a>
+        <a href="worklist.html">Claims and adjudication</a>
+        <a href="report.html">Assessment sign-off</a>
+      </div>
+      <div class="group">
+        <div class="group-label">Later versions</div>
+        <a href="../v2/index.html">v2 - functional spec</a>
+        <a href="../v3/index.html">v3 - working demo</a>
+      </div>
+      <p class="nav-note">A first proposal: three screens, static, no data behind them. The later versions add the rest.</p>
+    </nav>
+
+    <main class="main">
+      <div class="page-head">
+        <div>
+          <h1>One system, from referral to signed assessment</h1>
+          <p class="sub">MedClaim takes an claim from a provider, puts the verification on a worklist for the
+            verification officer, and carries the claims reviewer's assessment through to an electronic signature. Version 1 shows
+            the shape of that idea in three screens.</p>
+        </div>
+      </div>
+
+      <div class="notice info" style="margin-bottom:18px">
+        <span class="ico">i</span>
+        <div><b>This is the proposed model, not a finished specification.</b> The screens are static: they show what
+          each step would look like, with no validation, no edge cases and no data behind them. Version 2 covers the
+          full functional requirements and version 3 works against the seeded dataset.</div>
+      </div>
+
+      <div class="grid three">
+        <div class="card">
+          <div class="card-body">
+            <span class="badge progress">Step 1</span>
+            <h2 style="margin:10px 0 6px">Claim intake</h2>
+            <p class="muted" style="font-size:13.5px">The referrer picks the member, the scheme and the
+              priority, and sends the claim to the site.</p>
+            <a class="btn secondary small" href="order-intake.html">Open the screen</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <span class="badge progress">Step 2</span>
+            <h2 style="margin:10px 0 6px">Claims and adjudication</h2>
+            <p class="muted" style="font-size:13.5px">The verification officer sees the day's work by priority, and the
+              claims reviewer opens the verification from the same list.</p>
+            <a class="btn secondary small" href="worklist.html">Open the screen</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <span class="badge progress">Step 3</span>
+            <h2 style="margin:10px 0 6px">Assessment sign-off</h2>
+            <p class="muted" style="font-size:13.5px">The assessment is written in the usual sections and signed
+              electronically, which releases it to the referrer.</p>
+            <a class="btn secondary small" href="report.html">Open the screen</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid two" style="margin-top:18px">
+        <div class="card">
+          <div class="card-head"><h3>What this version covers</h3></div>
+          <div class="card-body">
+            <ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.7"><li>Three screens, one per stage of the claim.</li>
+              <li>The priority of a claim is visible wherever it appears.</li>
+              <li>The assessment keeps the checks, what they found and the payment apart.</li>
+              <li>Issuing the assessment is what releases the payment to the provider.</li></ul>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>What it leaves for later</h3></div>
+          <div class="card-body">
+            <ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.7"><li>Member search, claim registration and service-date slots.</li>
+              <li>Every state a claim passes through, and who may change it.</li>
+              <li>Validation, empty states and error handling.</li>
+              <li>Fraud flags, recovery notes, and the audit trail.</li></ul>
+          </div>
+        </div>
+      </div>
+
+      <p class="tiny muted" style="margin-top:22px">Demo data. Members, referrers and organisations are fictional.</p>
+    </main>
+  </div>
+</div>
+</body>
+</html>

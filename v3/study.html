@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedClaim v3 - verification</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="study">
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="mark-chip"><svg width="24" height="24" viewBox="0 0 512 512" aria-hidden="true"><g transform="translate(1.2406 0.7420) scale(0.997101)"><path d="M 305.25 120.68 A 144 144 0 0 1 305.25 391.32" fill="none" stroke="#0E7490" stroke-width="56" stroke-linecap="round"/><path d="M 206.75 391.32 A 144 144 0 0 1 206.75 120.68" fill="none" stroke="#0E7490" stroke-width="56" stroke-linecap="round"/><circle cx="256" cy="256" r="44" fill="#06B6D4"/></g></svg></span>
+      <span class="brand-name">MedClaim</span>
+      <span class="brand-tag">Oversight and anti-fraud</span>
+    </a>
+    <span class="spacer"></span>
+    <span class="version-chip">Version <b>3</b> &middot; working demo</span>
+    <span class="who" id="who"></span>
+  </header>
+
+  <div class="layout">
+    <nav class="sidenav">
+      <div class="group"><div class="group-label">Demo</div>
+        <a href="index.html">Home</a>
+        <a href="intake.html">Claim intake</a>
+        <a href="worklist.html" class="active">Claims</a>
+        <a href="report.html">Assessments</a>
+      </div>
+      <div class="group"><div class="group-label">Earlier versions</div>
+        <a href="../v1/index.html">v1 - proposed model</a>
+        <a href="../v2/index.html">v2 - functional spec</a>
+      </div>
+      <p class="nav-note">The actions offered here follow the claim status. Every action writes an audit entry.</p>
+    </nav>
+
+    <main class="main">
+      <div class="breadcrumb"><a href="worklist.html">Claims</a> / <span id="crumbRef">Verification</span></div>
+      <div class="page-head">
+        <div>
+          <h1 id="studyTitle">Verification</h1>
+          <p class="sub" id="studySub"></p>
+        </div>
+        <div class="actions" id="actions"></div>
+      </div>
+
+      <div class="patient-banner" id="banner" style="margin-bottom:16px"></div>
+
+      <div class="grid side">
+        <div>
+          <div class="card">
+            <div class="card-head"><h3>Verification</h3><span class="hint">Stand-in for the rules engine and the payer record</span></div>
+            <div class="card-body">
+              <table class="data">
+                <thead><tr><th>Check</th><th>Source</th><th>Result</th></tr></thead>
+                <tbody>
+                  <tr><td>Member eligibility</td><td>Payer eligibility service</td><td><span class="badge final">Eligible</span></td></tr>
+                  <tr><td>Tariff pricing</td><td>Scheme tariff schedule</td><td><span class="badge urgent">2 lines above tariff</span></td></tr>
+                  <tr><td>Duplicate check</td><td>Claims history, 12 months</td><td><span class="badge final">No duplicate</span></td></tr>
+                  <tr><td>Provider licence</td><td>Provider register</td><td><span class="badge final">Current</span></td></tr>
+                  <tr><td>Coding consistency</td><td>Diagnosis and line items</td><td><span class="badge final">Consistent</span></td></tr>
+                  <tr><td>Rules engine</td><td>Rules run on this claim</td><td><span class="badge urgent">1 flag cleared</span></td></tr>
+                </tbody>
+              </table>
+              <p class="tiny muted" style="margin:12px 0 0">No rules engine is bundled with the demo. This panel stands in for the
+                verification record the real platform would hold.</p>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:16px">
+            <div class="card-head"><h3>Previous verifications</h3><span class="hint">Same member, from the dataset</span></div>
+            <div class="table-wrap">
+              <table class="data stack-mobile">
+                <thead><tr><th>Date</th><th>Scheme</th><th>Assessment</th></tr></thead>
+                <tbody id="priors"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="card-head"><h3>Claim</h3></div>
+            <div class="card-body" id="detail"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>History</h3><span class="hint">Audit trail</span></div>
+            <div class="card-body"><ul class="timeline" id="history"></ul></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<dialog class="sheet" id="cancelDialog">
+  <div class="card-head"><h3>Cancel this claim</h3></div>
+  <div class="card-body">
+    <p class="muted" style="font-size:13.5px">The claim stays in the dataset with its reason, so the referrer can see
+      why it did not go ahead.</p>
+    <div class="field"><label for="cancelReason">Reason</label><select id="cancelReason"></select></div>
+  </div>
+  <div class="card-foot">
+    <button class="btn secondary" type="button" id="dismissCancel">Keep the claim</button>
+    <button class="btn danger" type="button" id="confirmCancel">Cancel the claim</button>
+  </div>
+</dialog>
+
+<script src="data/medclaim-data.js"></script>
+<script src="assets/runtime.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedClaim v1 - assessment sign-off</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="mark-chip"><svg width="24" height="24" viewBox="0 0 512 512" aria-hidden="true"><g transform="translate(1.2406 0.7420) scale(0.997101)"><path d="M 305.25 120.68 A 144 144 0 0 1 305.25 391.32" fill="none" stroke="#0E7490" stroke-width="56" stroke-linecap="round"/><path d="M 206.75 391.32 A 144 144 0 0 1 206.75 120.68" fill="none" stroke="#0E7490" stroke-width="56" stroke-linecap="round"/><circle cx="256" cy="256" r="44" fill="#06B6D4"/></g></svg></span>
+      <span class="brand-name">MedClaim</span>
+      <span class="brand-tag">Oversight and anti-fraud</span>
+    </a>
+    <span class="spacer"></span>
+    <span class="version-chip">Version <b>1</b> &middot; proposed model</span>
+    <span class="who"><span class="avatar">NO</span><span class="name">Nouf Al Otaibi</span></span>
+  </header>
+
+  <div class="layout">
+    <nav class="sidenav">
+      <div class="group">
+        <div class="group-label">Version 1</div>
+        <a href="index.html">Overview</a>
+        <a href="order-intake.html">Claim intake</a>
+        <a href="worklist.html">Claims and adjudication</a>
+        <a href="report.html" class="active">Assessment sign-off</a>
+      </div>
+      <div class="group">
+        <div class="group-label">Later versions</div>
+        <a href="../v2/index.html">v2 - functional spec</a>
+        <a href="../v3/index.html">v3 - working demo</a>
+      </div>
+    </nav>
+
+    <main class="main">
+      <div class="breadcrumb"><a href="worklist.html">Claims</a> / <span>ACC-26-1019</span></div>
+      <div class="page-head">
+        <div>
+          <h1>CT abdomen and pelvis</h1>
+          <p class="sub">Abdulrahman Al Harbi &middot; MBN-6031 &middot; requested by Mashael Al Ghamdi, Riyadh Central Hospital.</p>
+        </div>
+        <div class="actions">
+          <button class="btn secondary" type="button">Save draft</button>
+          <button class="btn" type="button">Sign assessment</button>
+        </div>
+      </div>
+
+      <div class="doc">
+        <div class="doc-head">
+          <div>
+            <div class="t">MedClaim Riyadh</div>
+            <div class="s">Claim assessment &middot; CT abdomen and pelvis</div>
+          </div>
+          <div style="text-align:right">
+            <div class="t">ACC-26-1019</div>
+            <div class="s">14 December 2026</div>
+          </div>
+        </div>
+
+        <dl>
+          <dt>Member</dt><dd>Nourhan Emad &middot; Female, 34</dd>
+          <dt>Member ref</dt><dd>MBN-6031</dd>
+          <dt>Verification</dt><dd>Government scheme - Inpatient care &middot; GOV-1</dd>
+          <dt>Provider</dt><dd>Mashael Al Ghamdi, Riyadh Central Hospital</dd>
+          <dt>Priority</dt><dd><span class="badge stat">STAT</span> ordered 06:20</dd>
+          <dt>Claim summary</dt><dd>Inpatient admission of three nights with two procedures billed.</dd>
+        </dl>
+
+        <h4>How the claim was checked</h4>
+        <p>Eligibility checked on the service date, every line priced against the scheme tariff, duplicate check across the last 12 months, provider licence checked, coding consistency checked, rules engine run and every flag reviewed.</p>
+
+        <h4>What the checks found</h4>
+        <p>Six lines priced against the scheme tariff. Two lines were billed above the tariff and were reduced. The duplicate check found no earlier claim for the same service. The provider licence is current and the coded diagnosis supports every line.</p>
+
+        <h4>Assessment</h4>
+        <div class="impression">Approved for payment at the tariff, with two lines reduced to the allowed amount.</div>
+
+        <div class="signature">
+          <div>
+            <div class="sig-name">S. Fahmy</div>
+            <div>Nouf Al Otaibi &middot; Claims reviewer &middot; CPC, CPMA</div>
+          </div>
+          <div class="right tiny">Not signed yet</div>
+        </div>
+      </div>
+
+      <p class="tiny muted" style="margin-top:16px">Version 1: the signature button does nothing. Status changes,
+        attestation and the addendum arrive in the later versions.</p>
+    </main>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedClaim v1 - worklist</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="mark-chip"><svg width="24" height="24" viewBox="0 0 512 512" aria-hidden="true"><g transform="translate(1.2406 0.7420) scale(0.997101)"><path d="M 305.25 120.68 A 144 144 0 0 1 305.25 391.32" fill="none" stroke="#0E7490" stroke-width="56" stroke-linecap="round"/><path d="M 206.75 391.32 A 144 144 0 0 1 206.75 120.68" fill="none" stroke="#0E7490" stroke-width="56" stroke-linecap="round"/><circle cx="256" cy="256" r="44" fill="#06B6D4"/></g></svg></span>
+      <span class="brand-name">MedClaim</span>
+      <span class="brand-tag">Oversight and anti-fraud</span>
+    </a>
+    <span class="spacer"></span>
+    <span class="version-chip">Version <b>1</b> &middot; proposed model</span>
+    <span class="who"><span class="avatar">NO</span><span class="name">Nouf Al Otaibi</span></span>
+  </header>
+
+  <div class="layout">
+    <nav class="sidenav">
+      <div class="group">
+        <div class="group-label">Version 1</div>
+        <a href="index.html">Overview</a>
+        <a href="order-intake.html">Claim intake</a>
+        <a href="worklist.html" class="active">Claims and adjudication</a>
+        <a href="report.html">Assessment sign-off</a>
+      </div>
+      <div class="group">
+        <div class="group-label">Later versions</div>
+        <a href="../v2/index.html">v2 - functional spec</a>
+        <a href="../v3/index.html">v3 - working demo</a>
+      </div>
+    </nav>
+
+    <main class="main">
+      <div class="page-head">
+        <div>
+          <h1>Today's worklist</h1>
+          <p class="sub">Monday 14 December 2026, MedClaim Riyadh. Ordered by priority, then by the time the claim
+            arrived.</p>
+        </div>
+        <div class="actions">
+          <a class="btn" href="report.html">Open a assessment</a>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="k">On the list</div><div class="v">11</div><div class="d">All modalities</div></div>
+        <div class="stat is-alert"><div class="k">STAT waiting</div><div class="v">2</div><div class="d">8 hour target</div></div>
+        <div class="stat"><div class="k">Awaiting assessment</div><div class="v">5</div><div class="d">Images acquired</div></div>
+        <div class="stat"><div class="k">Signed today</div><div class="v">7</div><div class="d">Released to the payer</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Verifications</h2>
+          <span class="hint">8 of 11 shown</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data stack-mobile">
+            <thead>
+              <tr>
+                <th>Member</th><th>Scheme</th><th>Priority</th><th>Status</th><th>Ordered</th><th></th>
+              </tr>
+            </thead>
+            <tbody><tr class="is-link">
+                <td data-label="Member"><b>Abdulrahman Al Harbi</b><span class="sub">MBN-6031 &middot; M, 47</span></td>
+                <td data-label="Scheme">Government scheme<span class="sub">GOV-1</span></td>
+                <td data-label="Priority"><span class="badge stat">Expedited</span></td>
+                <td data-label="Status"><span class="badge acquired">Checks complete</span></td>
+                <td data-label="Ordered" class="num">06:20</td>
+                <td><a class="btn ghost small" href="report.html">Assessment</a></td>
+              </tr>
+              <tr class="is-link">
+                <td data-label="Member"><b>Nourah Al Qahtani</b><span class="sub">MBN-6032 &middot; F, 35</span></td>
+                <td data-label="Scheme">Corporate plan<span class="sub">COR-1</span></td>
+                <td data-label="Priority"><span class="badge stat">Expedited</span></td>
+                <td data-label="Status"><span class="badge arrived">Documents complete</span></td>
+                <td data-label="Ordered" class="num">07:20</td>
+                <td><a class="btn ghost small" href="#">Open</a></td>
+              </tr>
+              <tr class="is-link">
+                <td data-label="Member"><b>Ibrahim Al Shammari</b><span class="sub">MBN-6033 &middot; M, 60</span></td>
+                <td data-label="Scheme">Third-party administrator<span class="sub">TPA-1</span></td>
+                <td data-label="Priority"><span class="badge urgent">Priority</span></td>
+                <td data-label="Status"><span class="badge reporting">Under adjudication</span></td>
+                <td data-label="Ordered" class="num">00:20</td>
+                <td><a class="btn ghost small" href="report.html">Assessment</a></td>
+              </tr>
+              <tr class="is-link">
+                <td data-label="Member"><b>Sara Al Mutairi</b><span class="sub">MBN-6034 &middot; F, 28</span></td>
+                <td data-label="Scheme">Government scheme<span class="sub">GOV-1</span></td>
+                <td data-label="Priority"><span class="badge urgent">Priority</span></td>
+                <td data-label="Status"><span class="badge reporting">Under adjudication</span></td>
+                <td data-label="Ordered" class="num">02:20</td>
+                <td><a class="btn ghost small" href="report.html">Assessment</a></td>
+              </tr>
+              <tr class="is-link">
+                <td data-label="Member"><b>Khalid Al Anazi</b><span class="sub">MBN-6035 &middot; M, 48</span></td>
+                <td data-label="Scheme">Individual plan<span class="sub">IND-1</span></td>
+                <td data-label="Priority"><span class="badge urgent">Priority</span></td>
+                <td data-label="Status"><span class="badge acquired">Checks complete</span></td>
+                <td data-label="Ordered" class="num">05:20</td>
+                <td><a class="btn ghost small" href="report.html">Assessment</a></td>
+              </tr>
+              <tr class="is-link">
+                <td data-label="Member"><b>Hind Al Dossari</b><span class="sub">MBN-6036 &middot; F, 33</span></td>
+                <td data-label="Scheme">Corporate plan<span class="sub">COR-1</span></td>
+                <td data-label="Priority"><span class="badge routine">Standard</span></td>
+                <td data-label="Status"><span class="badge arrived">Documents complete</span></td>
+                <td data-label="Ordered" class="num">07:50</td>
+                <td><a class="btn ghost small" href="#">Open</a></td>
+              </tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <p class="tiny muted" style="margin-top:16px">Version 1: the list is static. Filters, search and status changes
+        arrive in version 2.</p>
+    </main>
+  </div>
+</div>
+</body>
+</html>

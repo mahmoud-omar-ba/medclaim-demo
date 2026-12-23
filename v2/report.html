@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedClaim v2 - assessment and sign-off</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="report">
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="mark-chip"><svg width="24" height="24" viewBox="0 0 512 512" aria-hidden="true"><g transform="translate(1.2406 0.7420) scale(0.997101)"><path d="M 305.25 120.68 A 144 144 0 0 1 305.25 391.32" fill="none" stroke="#0E7490" stroke-width="56" stroke-linecap="round"/><path d="M 206.75 391.32 A 144 144 0 0 1 206.75 120.68" fill="none" stroke="#0E7490" stroke-width="56" stroke-linecap="round"/><circle cx="256" cy="256" r="44" fill="#06B6D4"/></g></svg></span>
+      <span class="brand-name">MedClaim</span>
+      <span class="brand-tag">Oversight and anti-fraud</span>
+    </a>
+    <span class="spacer"></span>
+    <span class="version-chip">Version <b>2</b> &middot; functional requirements</span>
+    <span class="who"><span class="avatar">NO</span><span class="name">Nouf Al Otaibi</span></span>
+  </header>
+
+  <div class="layout">
+    <nav class="sidenav">
+      <div class="group"><div class="group-label">Flow 1 - claim intake</div>
+        <a href="intake.html">Claim intake</a></div>
+      <div class="group"><div class="group-label">Flow 2 - worklist</div>
+        <a href="worklist.html">Claims</a><a href="study.html">Verification and reading</a></div>
+      <div class="group"><div class="group-label">Flow 3 - reporting</div>
+        <a href="report.html" class="active">Assessment and sign-off</a></div>
+      <div class="group"><div class="group-label">Other versions</div>
+        <a href="../v1/index.html">v1 - proposed model</a><a href="../v3/index.html">v3 - working demo</a></div>
+    </nav>
+
+    <main class="main">
+      <div class="breadcrumb"><a href="worklist.html">Claims</a> / <span>ACC-26-1019</span></div>
+      <div class="page-head">
+        <div>
+          <h1>CT abdomen and pelvis</h1>
+          <p class="sub">Abdulrahman Al Harbi &middot; MBN-6031 &middot; requested by Mashael Al Ghamdi, Riyadh Central Hospital &middot;
+            <span id="docStatus"><span class="badge draft">Draft</span></span></p>
+        </div>
+        <div class="actions">
+          <button class="btn secondary" type="button" onclick="window.print()">Print</button>
+          <button class="btn" type="button" id="signReport">Sign assessment</button>
+        </div>
+      </div>
+
+      <div class="notice warn" style="margin-bottom:16px">
+        <span class="ico">!</span>
+        <div><b>This member has a documented contrast reaction (mild rash, 2019).</b> The claim is marked for
+          pre-medication. Check the protocol before the verification is reported.</div>
+      </div>
+
+      <div class="grid side">
+        <div>
+          <div class="doc" id="docBody">
+            <div class="doc-head">
+              <div>
+                <div class="t">MedClaim Riyadh</div>
+                <div class="s">Claim assessment &middot; CT abdomen and pelvis</div>
+              </div>
+              <div style="text-align:right">
+                <div class="t">ACC-26-1019</div>
+                <div class="s">14 December 2026</div>
+              </div>
+            </div>
+
+            <dl>
+              <dt>Member</dt><dd>Nourhan Emad &middot; Female, 34</dd>
+              <dt>Member ref</dt><dd>MBN-6031</dd>
+              <dt>Verification</dt><dd>Government scheme - Inpatient care &middot; GOV-1 &middot; 06:46</dd>
+              <dt>Provider</dt><dd>Mashael Al Ghamdi, Riyadh Central Hospital</dd>
+              <dt>Priority</dt><dd><span class="badge stat">STAT</span> ordered 06:20</dd>
+              <dt>Indication</dt><dd>Acute abdominal pain and guarding after laparoscopic surgery yesterday.</dd>
+            </dl>
+
+            <h4>How the claim was checked</h4>
+            <p>Eligibility checked on the service date, every line priced against the scheme tariff, duplicate check across the last 12 months, provider licence checked, coding consistency checked, rules engine run and every flag reviewed.</p>
+
+            <div class="field" style="margin-top:18px">
+              <h4 style="margin-top:0">What the checks found <span class="req">*</span></h4>
+              <textarea id="findings">Six lines priced against the scheme tariff. Two lines were billed above the tariff and were reduced. The duplicate check found no earlier claim for the same service. The provider licence is current and the coded diagnosis supports every line.</textarea>
+              <span class="error"></span>
+            </div>
+
+            <div class="field" style="margin-top:18px">
+              <h4 style="margin-top:0">Assessment <span class="req">*</span></h4>
+              <textarea id="impression" style="min-height:70px">Approved for payment at the tariff, with two lines reduced to the allowed amount.</textarea>
+              <span class="help">One or two sentences. This is the first thing the referrer reads.</span>
+              <span class="error"></span>
+            </div>
+
+            <div class="field" style="margin-top:18px">
+              <h4 style="margin-top:0">Recovery and actions</h4>
+              <textarea id="recommendation" style="min-height:60px" placeholder="Optional"></textarea>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="field">
+              <label class="check"><input type="checkbox" id="criticalToggle"><span><b>This assessment carries a critical
+                finding</b><br><span class="help">The finding is telephoned to the referrer before the assessment is
+                signed, and the call is recorded.</span></span></label>
+            </div>
+            <div id="criticalBlock" hidden style="margin-top:14px">
+              <div class="form-grid">
+                <div class="field"><label for="critWho">Spoken to <span class="req">*</span></label>
+                  <input type="text" id="critWho" placeholder="Name and role of the person told"><span class="error"></span></div>
+                <div class="field"><label for="critMethod">Method <span class="req">*</span></label>
+                  <select id="critMethod"><option value="">Choose</option><option>Telephone</option><option>In person</option><option>Secure message, read receipt</option></select>
+                  <span class="error"></span></div>
+                <div class="field"><label for="critTime">Time</label><input type="text" id="critTime" value="09:05"></div>
+                <div class="field"><label for="critWhat">What was said</label><input type="text" id="critWhat" placeholder="Findings read back and acknowledged"></div>
+              </div>
+            </div>
+
+            <div class="signature" id="signArea">
+              <div class="signed-stamp" style="border-color:var(--line);color:var(--mid)">Draft</div>
+              <div>
+                <div class="sig-name">S. Fahmy</div>
+                <div>Nouf Al Otaibi &middot; Claims reviewer &middot; not signed yet</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" id="addendumBlock" hidden style="margin-top:16px">
+            <div class="card-head"><h3>Addendum</h3><span class="hint">A signed assessment is never edited</span></div>
+            <div class="card-body">
+              <div class="field"><label for="addBody">What is being added</label>
+                <textarea id="addBody" placeholder="For example: bone windows reviewed at the request of the referring team."></textarea>
+                <span class="help">The addendum appears under the signed assessment with its own author and time.</span></div>
+              <div class="row" style="margin-top:14px"><button class="btn" type="button">Save the addendum</button></div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="card-head"><h3>Before signing</h3></div>
+            <div class="card-body">
+              <ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.7">
+                <li>Assessment written.</li>
+                <li>Laterality matches the claim.</li>
+                <li>Fraud flags telephoned and recorded.</li>
+                <li>Attestation of the electronic signature.</li>
+              </ul>
+              <div class="divider"></div>
+              <div class="field">
+                <label for="traineeNote">Supervision</label>
+                <select id="traineeNote">
+                  <option>Reported by me, no supervision needed</option>
+                  <option>Registrar drafted, reviewed by me</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Distribution</h3></div>
+            <div class="card-body tiny muted">
+              On signature the assessment is released to Dr Walid Fathy by secure message, and appears in the referrer
+              portal. The member can collect a copy at reception.
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Addendum</h3></div>
+            <div class="card-body">
+              <p class="tiny muted" style="margin-bottom:12px">Available once the assessment is signed.</p>
+              <button class="btn secondary small" type="button" id="addendumBtn" hidden>Add an addendum</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="tiny muted" style="margin-top:16px">Version 2: the validation and the signature dialog work; the
+        signature itself is not stored. Version 3 records it.</p>
+    </main>
+  </div>
+</div>
+
+<dialog class="sheet" id="signDialog">
+  <div class="card-head"><h3>Sign this assessment</h3></div>
+  <div class="card-body">
+    <p class="muted" style="font-size:13.5px">Signing releases the assessment to the referrer and locks it. The impression
+      below is what will be sent.</p>
+    <div class="impression" id="signSummary" style="font-size:13.5px"></div>
+    <label class="check" style="margin-top:16px"><input type="checkbox" id="attest"><span>I have reviewed the images
+      and the assessment, and I sign it as my own work.</span></label>
+    <div class="notice danger" id="attestError" hidden style="margin-top:12px">
+      <span class="ico">!</span><div>The attestation must be ticked before the assessment can be signed.</div>
+    </div>
+  </div>
+  <div class="card-foot">
+    <button class="btn secondary" type="button" id="cancelSign">Cancel</button>
+    <button class="btn" type="button" id="confirmSign">Sign and release</button>
+  </div>
+</dialog>
+
+<script src="data/medclaim-sample.js"></script>
+<script src="assets/prototype.js"></script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedClaim v3 - claim intake</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="intake">
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="mark-chip"><svg width="24" height="24" viewBox="0 0 512 512" aria-hidden="true"><g transform="translate(1.2406 0.7420) scale(0.997101)"><path d="M 305.25 120.68 A 144 144 0 0 1 305.25 391.32" fill="none" stroke="#0E7490" stroke-width="56" stroke-linecap="round"/><path d="M 206.75 391.32 A 144 144 0 0 1 206.75 120.68" fill="none" stroke="#0E7490" stroke-width="56" stroke-linecap="round"/><circle cx="256" cy="256" r="44" fill="#06B6D4"/></g></svg></span>
+      <span class="brand-name">MedClaim</span>
+      <span class="brand-tag">Oversight and anti-fraud</span>
+    </a>
+    <span class="spacer"></span>
+    <span class="version-chip">Version <b>3</b> &middot; working demo</span>
+    <span class="who" id="who"></span>
+  </header>
+
+  <div class="layout">
+    <nav class="sidenav">
+      <div class="group"><div class="group-label">Demo</div>
+        <a href="index.html">Home</a>
+        <a href="intake.html" class="active">Claim intake</a>
+        <a href="worklist.html">Claims</a>
+        <a href="report.html">Assessments</a>
+      </div>
+      <div class="group"><div class="group-label">Earlier versions</div>
+        <a href="../v1/index.html">v1 - proposed model</a>
+        <a href="../v2/index.html">v2 - functional spec</a>
+      </div>
+      <p class="nav-note">Claims raised here are saved and appear on the worklist immediately.</p>
+    </nav>
+
+    <main class="main">
+      <div class="breadcrumb"><a href="index.html">Home</a> / <span>New claim</span></div>
+      <div class="page-head">
+        <div>
+          <h1>New imaging claim</h1>
+          <p class="sub">Find the member, choose the examination and the slot, answer the safety questions, then send.
+            The claim is saved and appears on the worklist.</p>
+        </div>
+      </div>
+
+      <div class="steps">
+        <div class="step current" data-step="1"><span class="n">1</span>Member</div>
+        <div class="step" data-step="2"><span class="n">2</span>Scheme</div>
+        <div class="step" data-step="3"><span class="n">3</span>Safety</div>
+        <div class="step" data-step="4"><span class="n">4</span>Review</div>
+      </div>
+
+      <section data-step-panel="1">
+        <div class="card">
+          <div class="card-head">
+            <h2>Find the member</h2>
+            <span class="hint" id="resultCount"></span>
+            <div class="actions"><button class="btn secondary small" type="button" id="newPatientBtn">Register a new member</button></div>
+          </div>
+          <div class="filters">
+            <div class="field grow">
+              <label for="patientSearch">Name, Member ref or mobile number</label>
+              <input type="search" id="patientSearch" placeholder="Start typing a name" autocomplete="off">
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data stack-mobile" id="patientTable">
+              <thead><tr><th>Member</th><th>Sex / age</th><th>Born</th><th>Phone</th><th>Alerts</th></tr></thead>
+              <tbody id="patientResults"></tbody>
+            </table>
+          </div>
+          <div class="empty" id="patientEmpty" hidden>
+            <h3>No member matches that search</h3>
+            <p>Check the spelling, try the Member ref, or register the member as new. Registration issues a Member ref and the
+              member is available for claims straight away.</p>
+            <button class="btn secondary small" type="button" id="newPatientBtn2">Register a new member</button>
+          </div>
+        </div>
+      </section>
+
+      <section data-step-panel="5" hidden>
+        <div class="card">
+          <div class="card-head"><h2>Register a new member</h2><span class="hint">The Member ref is issued on save</span></div>
+          <form class="card-body" id="newPatientForm" novalidate>
+            <div class="form-grid">
+              <div class="field"><label for="npFirst">First name <span class="req">*</span></label>
+                <input type="text" id="npFirst"><span class="error"></span></div>
+              <div class="field"><label for="npLast">Family name <span class="req">*</span></label>
+                <input type="text" id="npLast"><span class="error"></span></div>
+              <div class="field"><label for="npDob">Date of birth <span class="req">*</span></label>
+                <input type="date" id="npDob"><span class="error"></span></div>
+              <div class="field"><label for="npSex">Sex <span class="req">*</span></label>
+                <select id="npSex"><option value="">Choose</option><option value="F">Female</option><option value="M">Male</option></select>
+                <span class="error"></span></div>
+              <div class="field"><label for="npPhone">Mobile number</label>
+                <input type="tel" id="npPhone" placeholder="+20 1xx xxx xxxx"><span class="help">Used for the appointment reminder.</span></div>
+              <div class="field"><label for="npAllergy">Known allergies</label>
+                <input type="text" id="npAllergy" placeholder="Leave empty if none"><span class="help">Shown on every claim for this member.</span></div>
+            </div>
+            <div class="row" style="margin-top:18px">
+              <button class="btn" type="submit">Save and continue</button>
+              <button class="btn secondary" type="button" id="npCancel">Back to search</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section data-step-panel="2" hidden>
+        <div class="patient-banner" style="margin-bottom:16px">
+          <div id="chosenPatient"></div>
+          <div class="flags" id="chosenFlags"></div>
+        </div>
+        <div id="chosenNote"></div>
+        <div class="card" style="margin-top:16px">
+          <div class="card-head"><h2>Scheme and service date</h2><span class="hint">Slots come from the dataset</span></div>
+          <form class="card-body" id="orderForm" novalidate>
+            <div class="form-grid">
+              <div class="field"><label for="referrer">Referring clinician <span class="req">*</span></label>
+                <select id="referrer"></select></div>
+              <div class="field"><label for="modality">Modality and room <span class="req">*</span></label>
+                <select id="modality"></select></div>
+              <div class="field"><label for="bodypart">Claim category <span class="req">*</span></label>
+                <select id="bodypart"></select></div>
+              <div class="field"><label for="indication">Claim summary <span class="req">*</span></label>
+                <textarea id="indication" style="min-height:64px" placeholder="What is being billed, and for what episode of care?"></textarea>
+                <span class="help">The reviewer reads this before adjudicating.</span><span class="error"></span></div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="field" style="margin-bottom:16px">
+              <span class="label">Priority <span class="req">*</span></span>
+              <div class="radio-cards">
+                <label class="radio-card"><input type="radio" name="priority" value="routine" checked><span><b>Routine</b><small>Within 24 hours</small></span></label>
+                <label class="radio-card"><input type="radio" name="priority" value="urgent"><span><b>Urgent</b><small>Within 4 hours</small></span></label>
+                <label class="radio-card"><input type="radio" name="priority" value="stat"><span><b>STAT</b><small>Within 1 hour</small></span></label>
+              </div>
+            </div>
+
+            <div class="field" style="margin-bottom:16px">
+              <span class="label">Open slots</span>
+              <div class="checks" id="slotList"></div>
+            </div>
+
+            <div class="field">
+              <label class="check"><input type="checkbox" id="contrast"><span><b>Give intravenous contrast</b>
+                <span class="help" id="contrastHelp"></span></span></label>
+            </div>
+
+            <div class="row" style="margin-top:20px">
+              <button class="btn" type="submit">Continue to safety questions</button>
+              <button class="btn secondary" type="button" id="backToSearch">Back</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section data-step-panel="3" hidden>
+        <div class="card">
+          <div class="card-head"><h2>Safety questions</h2><span class="hint">Required before CT or MR</span></div>
+          <div class="card-body">
+            <div class="notice warn" id="safetyError" hidden style="margin-bottom:16px">
+              <span class="ico">!</span><div><b>The claim checks must be confirmed</b> before a claim that needs clinical review can be verified. If any check cannot be confirmed, the claim is held until the verification officer has queried the provider.</div>
+            </div>
+            <div class="checks" id="safetyBlock"><label class="check"><input type="checkbox" id="safetyPregnant"><span>Member eligibility confirmed on the service date.</span></label>
+              <label class="check"><input type="checkbox"><span>Every line priced against the scheme tariff.</span></label>
+              <label class="check"><input type="checkbox"><span>Duplicate check run across the last 12 months.</span></label>
+              <label class="check"><input type="checkbox"><span>Provider licence current and coding consistent with the diagnosis.</span></label></div>
+            <div class="row" style="margin-top:20px">
+              <button class="btn" type="button" id="toOrder">Review the claim</button>
+              <button class="btn secondary" type="button" id="backToPatient">Back</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section data-step-panel="4" hidden>
+        <div class="card" id="reviewPanel">
+          <div class="card-head"><h2>Review and send</h2><span class="hint">Nothing is saved until you press send</span></div>
+          <div class="card-body">
+            <dl style="display:grid;grid-template-columns:150px 1fr;gap:8px 14px;font-size:13.5px;margin:0 0 18px">
+              <dt class="muted">Member</dt><dd id="reviewPatient">-</dd>
+              <dt class="muted">Provider</dt><dd id="reviewReferrer">-</dd>
+              <dt class="muted">Scheme</dt><dd id="reviewExam">-</dd>
+              <dt class="muted">Priority</dt><dd id="reviewPriority">-</dd>
+              <dt class="muted">Appointment</dt><dd id="reviewSlot">-</dd>
+              <dt class="muted">Indication</dt><dd id="reviewIndication">-</dd>
+            </dl>
+            <div class="row">
+              <button class="btn" type="button" id="confirmOrder">Send the claim</button>
+              <button class="btn secondary" type="button" id="backToOrder">Back</button>
+            </div>
+          </div>
+        </div>
+        <div class="card" id="confirmPanel" hidden>
+          <div class="card-body" style="text-align:center;padding:34px">
+            <div style="font-family:var(--display);font-size:20px;font-weight:700;margin-bottom:6px">Claim sent</div>
+            <p class="muted" style="max-width:54ch;margin:0 auto 14px">Claim <b id="confirmRef" class="mono"></b> is
+              saved and on the worklist. The referrer and the member both receive a confirmation with the appointment
+              time and any preparation instructions.</p>
+            <a class="btn" id="confirmLink" href="worklist.html">Open the verification</a>
+            <button class="btn secondary" type="button" id="startOver">Start another claim</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+<script src="data/medclaim-data.js"></script>
+<script src="assets/runtime.js"></script>
+</body>
+</html>
